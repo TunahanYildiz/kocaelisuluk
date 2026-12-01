@@ -208,9 +208,30 @@ function calculateCartTotals(cart) {
 }
 
 /**
+ * Tutarları kuruşsuz ve binlik noktalı biçimde döndürür (ör. 1.425 TL)
+ */
+function formatTL(amount) {
+    return `${Math.round(amount).toLocaleString('tr-TR')} TL`;
+}
+
+/**
+ * + / - butonuna tıklandığında kısa yeşil yanıp sönme efekti verir
+ */
+function flashQtyButton(btn) {
+    if (!btn) return;
+    btn.classList.remove('qty-btn-flash');
+    void btn.offsetWidth;
+    btn.classList.add('qty-btn-flash');
+    btn.blur();
+    setTimeout(function() {
+        btn.classList.remove('qty-btn-flash');
+    }, 380);
+}
+
+/**
  * Sepet arayüzünü günceller
  */
-function updateCartUI() {
+function updateCartUI(options) {
     const cart = getCart();
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
@@ -229,7 +250,7 @@ function updateCartUI() {
             cartModalBody.innerHTML = '<p class="text-muted text-center py-3 mb-0">Sepetiniz şu anda boş.</p>';
         }
         if (cartTotalPrice) {
-            cartTotalPrice.textContent = '0.00 TL';
+            cartTotalPrice.textContent = '0 TL';
         }
         if (checkoutBtn) {
             checkoutBtn.disabled = true;
@@ -244,7 +265,7 @@ function updateCartUI() {
         let cartHTML = '';
 
         cart.forEach(item => {
-            const itemTotal = (item.price * item.quantity).toFixed(2);
+            const itemTotal = formatTL(item.price * item.quantity);
             cartHTML += `
                 <div class="d-flex justify-content-between align-items-center cart-item mb-2" data-product-id="${item.id}">
                     <div>
@@ -256,9 +277,9 @@ function updateCartUI() {
                         </div>
                     </div>
                     <div class="d-flex align-items-center">
-                        <span class="badge bg-primary rounded-pill me-2 me-sm-3">${itemTotal} TL</span>
-                        <button type="button" class="btn btn-outline-danger btn-sm rounded-circle remove-from-cart-btn" aria-label="Ürünü sepetten çıkar">
-                            <i class="bi bi-trash-fill"></i>
+                        <span class="cart-item-price me-2">${itemTotal}</span>
+                        <button type="button" class="btn btn-sm remove-from-cart-btn" aria-label="Ürünü sepetten çıkar">
+                            <i class="bi bi-trash3"></i>
                         </button>
                     </div>
                 </div>
@@ -303,10 +324,10 @@ function updateCartUI() {
             } else if (totals.remainingForFreeShipping > 0) {
                 const progressPercent = Math.min(100, Math.round((totals.subtotal / FREE_SHIPPING_THRESHOLD) * 100));
                 shippingProgressHTML = `
-                    <div class="cart-shipping-notice mt-2">
-                        <div class="d-flex justify-content-between small mb-1">
+                    <div class="cart-shipping-banner mt-2 rounded-3">
+                        <div class="d-flex justify-content-between align-items-center small mb-1">
                             <span><i class="bi bi-truck text-success me-1"></i>Ücretsiz kargo için <strong>${totals.remainingForFreeShipping.toLocaleString('tr-TR')} TL</strong> daha ekleyin</span>
-                            <span class="fw-bold text-success">%${progressPercent}</span>
+                            <span class="fw-bold text-success ms-2">%${progressPercent}</span>
                         </div>
                         <div class="progress" style="height: 6px;">
                             <div class="progress-bar bg-success" role="progressbar" style="width: ${progressPercent}%" aria-valuenow="${progressPercent}" aria-valuemin="0" aria-valuemax="100"></div>
@@ -315,25 +336,31 @@ function updateCartUI() {
                 `;
             } else {
                 shippingProgressHTML = `
-                    <div class="alert alert-success py-2 px-3 small mb-0 mt-2">
-                        <i class="bi bi-check-circle-fill me-1"></i><strong>Tebrikler!</strong> 2.500 TL ve üzeri siparişinizde Türkiye geneli canlı kargo <strong>ÜCRETSİZ</strong>.
+                    <div class="cart-shipping-banner is-free mt-2 rounded-3">
+                        <div class="small mb-0">
+                            <strong>Tebrikler🎉</strong> 2.500 TL ve üzeri siparişinizde kargo <strong>ÜCRETSİZ</strong>
+                        </div>
                     </div>
                 `;
             }
         }
 
         const shippingLineLabel = eldenSelected
-            ? 'Darıca / Gebze Elden Teslim'
-            : (totals.isBelowMinShipping
-                ? 'Türkiye Geneli Canlı Kargo'
-                : (totals.shippingFee === 0 ? 'Türkiye Geneli Canlı Kargo (Ücretsiz)' : 'Türkiye Geneli Canlı Kargo'));
+            ? 'Elden Teslim'
+            : 'Kargo Ücreti';
         const shippingLineValue = eldenSelected
             ? '<span class="text-success fw-bold">Ücretsiz</span>'
-            : (totals.isBelowMinShipping
-                ? `<span class="text-warning-emphasis fw-bold">Min. ${MIN_SHIPPING_ORDER.toLocaleString('tr-TR')} TL gerekli</span>`
-                : (totals.shippingFee === 0
-                    ? '<span class="text-success fw-bold">Ücretsiz</span>'
-                    : `<span class="fw-bold text-dark">+${totals.shippingFee.toFixed(2)} TL</span>`));
+            : (totals.shippingFee === 0
+                ? '<span class="text-success fw-bold">Ücretsiz</span>'
+                : `<span class="fw-bold text-dark">+${formatTL(totals.shippingFee)}</span>`);
+        const shippingSummaryRowHTML = totals.isBelowMinShipping
+            ? ''
+            : `
+                <div class="d-flex justify-content-between small text-muted mt-1">
+                    <span>${shippingLineLabel}</span>
+                    ${shippingLineValue}
+                </div>
+            `;
 
         cartHTML += `
             <div class="cart-delivery-box mt-2 pt-2 border-top">
@@ -349,7 +376,6 @@ function updateCartUI() {
                                     <span class="fw-bold small text-dark">Canlı Kargo</span>
                                     ${kargoBadge}
                                 </div>
-                                <div class="text-muted cart-delivery-sub">81 İl · 2.500 TL üzeri ücretsiz</div>
                             </div>
                         </label>
                     </div>
@@ -369,22 +395,27 @@ function updateCartUI() {
             </div>
 
             <div class="cart-summary-box mt-2 p-2 p-sm-3 rounded-3 bg-light border">
-                <div class="d-flex justify-content-between small text-muted mb-1">
-                    <span>Ürünler Ara Toplam</span>
-                    <span class="fw-semibold text-dark">${totals.subtotal.toFixed(2)} TL</span>
-                </div>
                 <div class="d-flex justify-content-between small text-muted">
-                    <span>${shippingLineLabel}</span>
-                    ${shippingLineValue}
+                    <span>Ürünler Ara Toplam</span>
+                    <span class="fw-semibold text-dark">${formatTL(totals.subtotal)}</span>
                 </div>
+                ${shippingSummaryRowHTML}
             </div>
         `;
 
         cartModalBody.innerHTML = cartHTML;
+
+        if (options && options.flashProductId && options.flashType) {
+            const btnClass = options.flashType === 'inc' ? '.quantity-increase' : '.quantity-decrease';
+            const targetBtn = cartModalBody.querySelector(`.cart-item[data-product-id="${options.flashProductId}"] ${btnClass}`);
+            if (targetBtn) {
+                flashQtyButton(targetBtn);
+            }
+        }
     }
 
     if (cartTotalPrice) {
-        cartTotalPrice.textContent = totals.finalTotal.toFixed(2) + ' TL';
+        cartTotalPrice.textContent = formatTL(totals.finalTotal);
     }
     if (checkoutBtn) {
         if (totals.isBelowMinShipping) {
@@ -421,20 +452,20 @@ function generateWhatsAppMessage() {
     let message = 'Merhaba, sipariş vermek istiyorum:\n\n';
 
     cart.forEach((item) => {
-        const itemTotal = (item.price * item.quantity).toFixed(0);
+        const itemTotal = formatTL(item.price * item.quantity);
         message += `🔸 ${item.name}\n`;
-        message += `   Adet: ${item.quantity} × ${item.price} TL = ${itemTotal} TL\n\n`;
+        message += `   Adet: ${item.quantity} × ${item.price} TL = ${itemTotal}\n\n`;
     });
 
-    message += `Ürünler Ara Toplam: ${totals.subtotal.toFixed(2)} TL\n`;
+    message += `Ürünler Ara Toplam: ${formatTL(totals.subtotal)}\n`;
     if (totals.deliveryMethod === 'elden') {
         message += `Teslimat Yöntemi: Darıca / Gebze Elden Teslim (Ücretsiz)\n`;
     } else if (totals.shippingFee === 0) {
         message += `Teslimat Yöntemi: Türkiye Geneli Canlı Kargo (🎁 2.500 TL Üzeri Ücretsiz)\n`;
     } else {
-        message += `Teslimat Yöntemi: Türkiye Geneli Canlı Kargo (+${totals.shippingFee.toFixed(2)} TL)\n`;
+        message += `Teslimat Yöntemi: Türkiye Geneli Canlı Kargo (+${formatTL(totals.shippingFee)})\n`;
     }
-    message += `Genel Toplam: ${totals.finalTotal.toFixed(2)} TL\n`;
+    message += `Genel Toplam: ${formatTL(totals.finalTotal)}\n`;
 
     return message;
 }
@@ -460,7 +491,7 @@ function increaseQuantity(productId, delta) {
     if (productIndex !== -1) {
         cart[productIndex].quantity += step;
         saveCart(cart);
-        updateCartUI();
+        updateCartUI({ flashProductId: productId, flashType: 'inc' });
     }
 }
 
@@ -479,7 +510,7 @@ function decreaseQuantity(productId) {
         }
 
         saveCart(cart);
-        updateCartUI();
+        updateCartUI({ flashProductId: productId, flashType: 'dec' });
     }
 }
 
@@ -661,6 +692,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const quantityInput = inputGroup.querySelector('.quantity-input');
             const currentValue = parseInt(quantityInput.value, 10) || 10;
             quantityInput.value = currentValue + 5;
+            flashQtyButton(button);
         }
 
         if (e.target.closest('.quantity-decrease-btn')) {
@@ -671,6 +703,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (currentValue > 5) {
                 quantityInput.value = currentValue - 5;
             }
+            flashQtyButton(button);
         }
 
         if (e.target && e.target.id === 'continue-shopping-btn') {
@@ -923,7 +956,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 } else if (plan.isBelowMinShipping) {
                     tipEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>Canlı kargo gönderimleri en az <strong>${fmt(MIN_SHIPPING_ORDER)}</strong> üzeri siparişlerde yapılır (kalan: <strong>${fmt(plan.remainingForMinShipping)}</strong>). Seans sayısını artırabilir veya <strong>Elden Teslim</strong> seçebilirsiniz.`;
                 } else if (plan.remaining === 0) {
-                    tipEl.innerHTML = '<i class="bi bi-check-circle-fill text-success me-1"></i><strong>Tebrikler!</strong> 2.500 TL üzeri Türkiye geneli canlı termal kargo <strong>ÜCRETSİZ</strong>.';
+                    tipEl.innerHTML = '<i class="bi bi-check-circle-fill text-success me-1"></i><strong>Tebrikler!</strong> 2.500 TL üzeri Türkiye geneli canlı termal kargo <strong>ÜCRETSİZ</strong>';
                 } else if (plan.remaining <= 750) {
                     tipEl.innerHTML = `<i class="bi bi-stars text-success me-1"></i>Ücretsiz kargoya yalnızca <strong>${fmt(plan.remaining)}</strong> kaldı — ${SHIPPING_COST} TL kargo yerine ücretsiz kargolu hazır pakete geçebilirsiniz.`;
                 } else {

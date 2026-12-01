@@ -1843,6 +1843,24 @@
     border-radius: 999px;
 }
 
+#cartModal .cart-shipping-banner {
+    background-color: #f4f9f1;
+    border: 1px solid #d7e8ce;
+    padding: 0.55rem 0.8rem;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 0.83rem;
+    line-height: 1.35;
+}
+
+#cartModal .cart-shipping-banner.is-free {
+    background-color: #e6f4ea;
+    border-color: #b7dfc2;
+    color: #0f5132;
+}
+
 #cartModal .cart-delivery-option .form-check-input {
     margin-top: 0.25rem;
     flex-shrink: 0;
@@ -1857,10 +1875,12 @@
     transition: all 0.3s ease;
 }
 
-#cartModal .cart-item:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
-    border-color: #4a7c2a;
+@media (hover: hover) and (pointer: fine) {
+    #cartModal .cart-item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+        border-color: #4a7c2a;
+    }
 }
 
 #cartModal .cart-item h6.text-success {
@@ -1874,29 +1894,48 @@
     font-size: 0.875rem;
 }
 
+/* Ürün fiyat etiketi (sade, koyu) */
+#cartModal .cart-item-price {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #1f3d10;
+    white-space: nowrap;
+}
+
 /* Badge stilleri */
 #cartModal .badge {
     font-size: 0.85rem;
     padding: 0.5em 0.75em;
 }
 
-/* Sil butonu stilleri */
+/* Sil butonu stilleri (çerçevesiz sade ikon) */
 #cartModal .remove-from-cart-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+    color: #b91c1c;
+    opacity: 0.65;
+    border-radius: 8px;
+    transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-#cartModal .remove-from-cart-btn:hover {
-    background-color: #dc3545;
-    border-color: #dc3545;
-    color: white;
-    transform: scale(1.1);
+#cartModal .remove-from-cart-btn:focus {
+    box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #cartModal .remove-from-cart-btn:hover {
+        opacity: 1;
+        background-color: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+        transform: scale(1.06);
+    }
 }
 
 /* Modal footer stilleri */
@@ -1904,54 +1943,71 @@
     background-color: #f8f9fa;
     border-radius: 0 0 15px 15px;
     border-top: 1px solid #e9ecef;
-    padding: 1.5rem;
+    padding: 1rem 1.25rem;
 }
 
-#cartModal .modal-footer h5 {
-    color: #2d5016;
+#cartModal .modal-footer .w-100 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#cartModal .modal-footer .h5 {
+    order: 1;
+    color: #1f3d10;
     font-weight: 700;
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem !important;
 }
 
-/* Modal footer butonları için boşluk */
-#cartModal .modal-footer .btn {
-    margin: 0 0.5rem;
-    min-width: 140px;
+#cartModal .modal-footer #checkout-whatsapp-btn {
+    order: 2;
+    width: 100%;
+    margin: 0;
+}
+
+#cartModal .modal-footer #continue-shopping-btn {
+    order: 3;
+    align-self: center;
+    background: transparent !important;
+    border: none !important;
+    color: #5c6b58 !important;
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 0.45rem 0.75rem 0.1rem;
+    margin: 0.15rem 0 0;
+    min-width: auto;
+    width: auto;
+    box-shadow: none !important;
+    text-decoration: none;
+}
+
+#cartModal .modal-footer #continue-shopping-btn:hover {
+    color: #2d5016 !important;
+    text-decoration: underline;
 }
 
 /* Mobil için kompakt footer */
 @media (max-width: 767.98px) {
     #cartModal .modal-footer {
-        padding: 0.75rem 0.9rem;
+        padding: 0.75rem 0.9rem 0.65rem;
     }
 
     #cartModal .modal-footer .h5 {
         font-size: 1.05rem;
-        margin-bottom: 0.6rem !important;
-    }
-
-    #cartModal .modal-footer .btn {
-        margin: 0.25rem 0;
-        min-width: 100%;
-        width: 100%;
+        margin-bottom: 0.55rem !important;
     }
 
     #cartModal .modal-footer #continue-shopping-btn {
-        padding: 0.42rem 0.9rem;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
+        padding: 0.4rem 0.6rem 0.05rem;
     }
 }
 
-/* Masaüstü için daha fazla boşluk */
+/* Masaüstü için ferah footer */
 @media (min-width: 768px) {
     #cartModal .modal-footer {
-        padding: 2rem 1.5rem;
-    }
-
-    #cartModal .modal-footer .btn {
-        margin: 0 1rem;
-        min-width: 160px;
+        padding: 1.25rem 1.5rem 1rem;
     }
 }
 
@@ -1987,15 +2043,48 @@
     padding: 0;
     font-size: 12px;
     font-weight: bold;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-#cartModal .quantity-decrease:hover,
-#cartModal .quantity-increase:hover {
-    transform: scale(1.1);
-    background-color: #4a7c2a;
-    border-color: #4a7c2a;
-    color: white;
+#cartModal .quantity-decrease:focus,
+#cartModal .quantity-increase:focus {
+    box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #cartModal .quantity-decrease:hover,
+    #cartModal .quantity-increase:hover {
+        transform: scale(1.1);
+        background-color: #4a7c2a;
+        border-color: #4a7c2a;
+        color: white;
+    }
+}
+
+@keyframes qtyBtnFlash {
+    0% {
+        background-color: #4a7c2a;
+        border-color: #4a7c2a;
+        color: #ffffff;
+        transform: scale(1.08);
+    }
+    55% {
+        background-color: #4a7c2a;
+        border-color: #4a7c2a;
+        color: #ffffff;
+        transform: scale(1.04);
+    }
+    100% {
+        background-color: transparent;
+        transform: scale(1);
+    }
+}
+
+#cartModal .quantity-decrease.qty-btn-flash,
+#cartModal .quantity-increase.qty-btn-flash,
+.quantity-decrease-btn.qty-btn-flash,
+.quantity-increase-btn.qty-btn-flash {
+    animation: qtyBtnFlash 0.36s ease-out;
 }
 
 /* Modal responsive stilleri */
@@ -2213,10 +2302,12 @@
     transition: all 0.2s ease;
 }
 
-.quantity-decrease-btn:hover,
-.quantity-increase-btn:hover {
-    background: #4a7c2a;
-    color: white;
+@media (hover: hover) and (pointer: fine) {
+    .quantity-decrease-btn:hover,
+    .quantity-increase-btn:hover {
+        background: #4a7c2a;
+        color: white;
+    }
 }
 
 .quantity-input {
@@ -2731,10 +2822,12 @@ body {
     flex-direction: column;
 }
 
-.pkg-card:hover {
-    transform: translateY(-5px);
-    border-color: #2d5016;
-    box-shadow: 0 12px 30px rgba(45, 80, 22, 0.12);
+@media (hover: hover) and (pointer: fine) {
+    .pkg-card:hover {
+        transform: translateY(-5px);
+        border-color: #2d5016;
+        box-shadow: 0 12px 30px rgba(45, 80, 22, 0.12);
+    }
 }
 
 .pkg-card.popular {
@@ -3078,25 +3171,37 @@ body {
         padding: 1.75rem 0 4.5rem 0;
     }
 
-    /* U5: Mobilde yatay kaydırmalı kart şeritleri (84% genişlik ile sonraki kart önizlemesi) */
+    /* U5: Mobilde yatay kaydırmalı kart şeritleri (dikey oynama olmadan tek kart kilitli geçiş) */
     .mobile-swipe-row {
         flex-wrap: nowrap !important;
         overflow-x: auto;
+        overflow-y: hidden;
         scroll-snap-type: x mandatory;
+        scroll-padding-inline: 12px;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
         -webkit-overflow-scrolling: touch;
         justify-content: flex-start !important;
-        padding-bottom: 10px;
-        scrollbar-width: thin;
+        margin-top: 0 !important;
+        padding-top: 16px;
+        padding-bottom: 12px;
+        scrollbar-width: none;
+    }
+
+    .mobile-swipe-row::-webkit-scrollbar {
+        display: none;
     }
 
     .mobile-swipe-row > [class*="col-"] {
         flex: 0 0 84% !important;
         max-width: 84% !important;
-        scroll-snap-align: start;
+        margin-top: 0 !important;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
     }
 
     .mobile-swipe-row .pkg-card {
-        margin-top: 14px;
+        margin-top: 0;
     }
 
     .pkg-card.popular {
