@@ -457,15 +457,15 @@ function generateWhatsAppMessage() {
         message += `   Adet: ${item.quantity} × ${item.price} TL = ${itemTotal}\n\n`;
     });
 
-    message += `Ürünler Ara Toplam: ${formatTL(totals.subtotal)}\n`;
+    message += `Ara Toplam: ${formatTL(totals.subtotal)}\n`;
     if (totals.deliveryMethod === 'elden') {
-        message += `Teslimat Yöntemi: Darıca / Gebze Elden Teslim (Ücretsiz)\n`;
+        message += `Elden Teslim (Ücretsiz)\n`;
     } else if (totals.shippingFee === 0) {
-        message += `Teslimat Yöntemi: Türkiye Geneli Canlı Kargo (🎁 2.500 TL Üzeri Ücretsiz)\n`;
+        message += `Kargo (Ücretsiz)\n`;
     } else {
-        message += `Teslimat Yöntemi: Türkiye Geneli Canlı Kargo (+${formatTL(totals.shippingFee)})\n`;
+        message += `Kargo (+${formatTL(totals.shippingFee)})\n`;
     }
-    message += `Genel Toplam: ${formatTL(totals.finalTotal)}\n`;
+    message += `\nGenel Toplam: *${formatTL(totals.finalTotal)}*`;
 
     return message;
 }
@@ -965,9 +965,15 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             if (waEl) {
-                const delText = calcState.delivery === 'elden' ? 'Darıca/Gebze Elden Teslim' : '81 İle Canlı Kargo';
-                const itemSummary = plan.items.map(function(it) { return `${it.quantity} Adet ${it.name}`; }).join(' + ');
-                const waMsg = `Merhaba, sitedeki hesaplayıcıya göre sipariş/bilgi almak istiyorum:\n• Bölge: ${plan.cfg.label}\n• Plan: ${calcState.sessions} Seans / ${calcState.people} Kişi\n• Öneri: ${itemSummary}\n• Teslimat: ${delText}\n• Toplam: ${fmt(plan.grandTotal)}`;
+                const delLine = calcState.delivery === 'elden'
+                    ? 'Elden Teslim (Ücretsiz)'
+                    : (plan.isBelowMinShipping
+                        ? `Kargo (Min. ${fmt(MIN_SHIPPING_ORDER)})`
+                        : (plan.shippingFee === 0 ? 'Kargo (Ücretsiz)' : `Kargo (+${fmt(plan.shippingFee)})`));
+                const itemLines = plan.items.map(function(it) {
+                    return `🔸 ${it.name}\n   Adet: ${it.quantity} × ${it.price} TL = ${fmt(it.price * it.quantity)}`;
+                }).join('\n\n');
+                const waMsg = `Merhaba, hesaplayıcıya göre sipariş/bilgi almak istiyorum:\n\n${itemLines}\n\nBölge: ${plan.cfg.label} (${calcState.sessions} Seans / ${calcState.people} Kişi)\nAra Toplam: ${fmt(plan.subtotal)}\n${delLine}\n\nGenel Toplam: *${fmt(plan.grandTotal)}*`;
                 waEl.setAttribute('href', `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(waMsg)}`);
             }
         }
