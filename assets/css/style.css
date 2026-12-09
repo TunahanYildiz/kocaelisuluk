@@ -3002,34 +3002,52 @@ body {
     /* U5 + P4: Mobil dikey uzunluk ve hafif LCP hero görseli */
     .hero-section {
         min-height: auto;
-        padding: 26px 0 22px 0;
+        padding: 16px 0 14px 0;
         background-image: url('../images/golet_4_mobile.webp');
     }
 
     .hero-content {
-        padding: 0.5rem 0;
+        padding: 0.2rem 0;
+    }
+
+    .hero-content .badge {
+        font-size: 0.72rem;
+        padding: 0.35rem 0.75rem !important;
+        margin-bottom: 0.55rem !important;
     }
 
     .hero-title {
-        font-size: 1.55rem;
-        margin-bottom: 0.55rem;
+        font-size: 1.42rem;
+        margin-bottom: 0.45rem;
     }
 
     .hero-subtitle {
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.4;
         padding: 0;
     }
 
     .hero-buttons {
-        gap: 0.6rem !important;
-        margin-top: 0.9rem !important;
+        gap: 0.5rem !important;
+        margin-top: 0.7rem !important;
     }
 
-    .hero-buttons .btn {
-        padding: 0.65rem 1.15rem !important;
-        font-size: 0.9rem;
+    .hero-buttons > .btn {
+        padding: 0.6rem 1rem !important;
+        font-size: 0.88rem;
         width: 100%;
+    }
+
+    .hero-secondary-actions {
+        width: 100%;
+    }
+
+    .hero-secondary-actions .btn {
+        flex: 1 1 50%;
+        padding: 0.52rem 0.65rem !important;
+        font-size: 0.82rem;
+        white-space: nowrap;
     }
 
     main section.py-5,
@@ -3039,8 +3057,17 @@ body {
     main .districts-section,
     main .about-section,
     main .contact-section {
-        padding-top: 1.85rem !important;
-        padding-bottom: 1.85rem !important;
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    main .products-section > .container > .text-center.mb-5 {
+        margin-bottom: 0.9rem !important;
+    }
+
+    main .products-section > .container > .text-center p.text-muted {
+        font-size: 0.84rem;
+        margin-bottom: 0;
     }
 
     main .mb-5 {
@@ -3287,4 +3314,117 @@ body {
 .b2b-form-highlight {
     box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.28) !important;
     transition: box-shadow 0.3s ease;
+}
+
+/* ========================================
+   UX: ÜRÜN GÖRSELİ ZOOM & PAKET KARTI ETKİLEŞİMİ
+   ======================================== */
+
+.product-card .product-image {
+    cursor: zoom-in;
+}
+
+.product-card .product-image::after {
+    content: "\F52A";
+    font-family: "bootstrap-icons";
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2d5016;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+}
+
+.pkg-card {
+    cursor: pointer;
+}
+
+.pkg-card.pkg-tap-active {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.22);
+}
+
+.btn-tap-pulse {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.35) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ks-image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    background: rgba(15, 23, 18, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.ks-image-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ks-lightbox-dialog {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    position: relative;
+}
+
+.ks-lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1b2e1b;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ks-lightbox-img {
+    width: 100%;
+    max-height: 290px;
+    object-fit: cover;
+    display: block;
+}
+
+.ks-lightbox-body {
+    padding: 16px 18px 18px;
+}
+
+.ks-owner-toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1090;
+    background: #1b4332;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
 }
