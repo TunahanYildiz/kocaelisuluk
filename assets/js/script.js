@@ -357,7 +357,7 @@ function updateCartUI(options) {
                     <div class="cart-min-shipping-alert mt-2 p-2 p-sm-3 rounded-3">
                         <div class="d-flex justify-content-between align-items-center small mb-1">
                             <span class="fw-semibold text-dark">
-                                <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>Canlı kargo (min. 1.000 TL) için <strong>${totals.remainingForMinShipping.toLocaleString('tr-TR')} TL</strong> daha ekleyin
+                                <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>Kargo için <strong>${totals.remainingForMinShipping.toLocaleString('tr-TR')} TL</strong> daha ekleyin
                             </span>
                             <span class="fw-bold text-warning-emphasis ms-2">%${minPercent}</span>
                         </div>
