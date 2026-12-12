@@ -26,6 +26,8 @@
 - [Varis Tedavisinde Sülük](https://kocaelisuluk.com.tr/varis-suluk-tedavisi): Bacak varisleri ve venöz dolaşım uygulamaları rehberi
 - [Hacamat ve Sülük Kombinasyonu](https://kocaelisuluk.com.tr/hacamat-ve-suluk): Hacamat ile sülük tedavisinin farkları, seans sırası ve tedarik rehberi
 - [Diz Kireçlenmesi ve Sülük](https://kocaelisuluk.com.tr/diz-kireclenmesi-suluk-tedavisi): Diz eklem ve menisküs ağrılarında sülük uygulaması rehberi
+- [Sülük Sonrası Kanama ve Bakım Rehberi](https://kocaelisuluk.com.tr/suluk-sonrasi-kanama-ve-bakim): Sülük tedavisi sonrası normal kanama süresi, steril pansuman, kaşıntı yönetimi ve duş zamanı
+- [Sülük Tedavisi Kimlere Uygulanmaz?](https://kocaelisuluk.com.tr/suluk-kimlere-uygulanmaz): Kan sulandırıcılar, anemi, hamilelik, diyabet, yasaklı bölgeler ve tek kullanımlık hijyen kuralları
 
 ## Optional
 - [Hakkımızda](https://kocaelisuluk.com.tr/hakkimizda): İşletme hikayemiz, hijyen ve tek kullanımlık standartlarımız
